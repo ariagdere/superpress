@@ -62,9 +62,11 @@ let variantTable = { columns: [], rows: [] };
 let kunyeRanges = [];
 if (product.has_variant_table) {
   [variantTable, kunyeRanges] = await Promise.all([getVariantTable(db, product.id, lang), getKunyeRanges(db, product.id, lang)]);
+  // Boyut (mm) kolonlarında tam sayılar da tek ondalıkla gösterilir (7 → 7,0); diğer gruplar (adet, kablo kesiti vb.) etkilenmez
+  const boyutKeys = new Set(variantTable.columns.filter((c) => c.group_key === 'boyut').map((c) => c.attr_key));
   variantTable.rows = variantTable.rows.map((row) => ({
     ...row,
-    values: Object.fromEntries(Object.entries(row.values).map(([k, v]) => [k, formatTechnicalValue(v)])),
+    values: Object.fromEntries(Object.entries(row.values).map(([k, v]) => [k, formatTechnicalValue(v, boyutKeys.has(k))])),
   }));
 }
 

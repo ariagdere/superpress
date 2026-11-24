@@ -416,7 +416,7 @@ export async function getCompanyInfo(db) {
  * zaten-Türkçe-formatlı değerlere ve "005" gibi baştaki sıfırlı kodlara
  * hiç dokunmaz (bkz. sohbet açıklaması).
  */
-export function formatTechnicalValue(value) {
+export function formatTechnicalValue(value, padDecimal = false) {
   if (value == null) return value;
   const s = String(value).trim();
   const m = s.match(/^(~?)(-?)(\d+)(?:\.(\d+))?(.*)$/);
@@ -425,6 +425,8 @@ export function formatTechnicalValue(value) {
   if (rest && !/^\s/.test(rest)) return s;
   if (intPart.length > 1 && intPart[0] === '0') return s;
   const withThousands = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  const formatted = decPart ? `${withThousands},${decPart}` : withThousands;
+  // padDecimal: Boyut (mm) kolonlarında tam sayılar da tek ondalıkla gösterilsin (7 → 7,0)
+  const dec = decPart || (padDecimal ? '0' : '');
+  const formatted = dec ? `${withThousands},${dec}` : withThousands;
   return `${tilde}${sign}${formatted}${rest}`;
 }
