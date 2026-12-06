@@ -150,7 +150,7 @@ const quickItems = [
       <div class="prod-code">{product.prod_code}</div>
 
       {allSpecs.length > 0 && (
-        <div class="prod-specs">
+        <div class={`prod-specs${allSpecs.length > 6 ? ' prod-specs-3' : ''}`}>
           {allSpecs.map((s) => (
             <div><div class="spec-lbl">{s.label}</div><div class="spec-val">{s.value}</div></div>
           ))}
