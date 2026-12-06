@@ -102,12 +102,6 @@ const specsResolved = specsRaw.map((s) => ({ attr_key: s.attr_key, label: lang =
 const allSpecs = [...specsResolved.slice(0, 3), ...kunyeRanges, ...specsResolved.slice(3)];
 const bySpecKey = Object.fromEntries(specsResolved.map((s) => [s.attr_key, s]));
 const byRangeKey = Object.fromEntries(kunyeRanges.map((r) => [r.attr_key, r]));
-const quickItems = [
-  bySpecKey['MATERYAL'],
-  bySpecKey['KAPLAMA'],
-  byRangeKey['KABLO_KESITI'] && { label: lang === 'en' ? 'Section' : 'Kesit', value: byRangeKey['KABLO_KESITI'].value },
-  byRangeKey['CIVATA'],
-].filter(Boolean);
 
 ---
 <Layout title={`${title} — Superpress`} lang={lang} trSwitchOverride={trSwitchOverride}>
@@ -355,9 +349,9 @@ const quickItems = [
     <h1 class="m-prod-title">{title}</h1>
     <div class="m-prod-code">{product.prod_code}</div>
 
-    {quickItems.length > 0 && (
+    {allSpecs.length > 0 && (
       <div class="m-quick">
-        {quickItems.map((q) => <div><div class="m-quick-lbl">{q.label}</div><div class="m-quick-val">{q.value}</div></div>)}
+        {allSpecs.map((q) => <div><div class="m-quick-lbl">{q.label}</div><div class="m-quick-val">{q.value}</div></div>)}
       </div>
     )}
 
