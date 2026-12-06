@@ -36,7 +36,7 @@ export async function getProductSpecs(db, productId, lang) {
        FROM product_specs ps
        JOIN field_labels fl ON fl.attr_key = ps.attr_key
        WHERE ps.product_id = ?
-         AND ps.attr_key NOT IN ('OZELLIKLER','SPECIAL_NOTE')
+         AND ps.attr_key NOT IN ('OZELLIKLER','SPECIAL_NOTE','KABLO_KESITI')
          AND ps.${valueCol} IS NOT NULL
        ORDER BY fl.sort_order`
     )
@@ -247,6 +247,12 @@ export async function getKunyeRanges(db, productId, lang) {
     const nums = kesitVals.map((v) => parseFloat(v.replace(',', '.'))).filter((n) => !isNaN(n)).sort((a, b) => a - b);
     const val = nums.length > 1 ? `${nums[0]}–${nums[nums.length - 1]} mm²` : `${nums[0]} mm²`;
     ranges.push({ attr_key: 'KABLO_KESITI', label: lang === 'en' ? 'Cable Section' : 'Kablo Kesiti', value: val });
+  } else {
+    // Varyant tablosu henüz girilmemiş ürünler: elle girilen kesit (product_specs.KABLO_KESITI, örn. "10–240").
+    // Varyantlar eklenince yukarıdaki otomatik aralık devreye girer, bu değer kullanılmaz.
+    const manual = await db.prepare("SELECT value_tr, value_en FROM product_specs WHERE product_id = ? AND attr_key = 'KABLO_KESITI'").bind(productId).first();
+    const mv = manual && (lang === 'en' ? manual.value_en || manual.value_tr : manual.value_tr);
+    if (mv) ranges.push({ attr_key: 'KABLO_KESITI', label: lang === 'en' ? 'Cable Section' : 'Kablo Kesiti', value: /mm/i.test(mv) ? mv : `${mv} mm²` });
   }
   if (civataVals.length) {
     const nums = civataVals.map((v) => ({ raw: v, n: parseInt(v.replace(/\D/g, ''), 10) })).filter((x) => !isNaN(x.n)).sort((a, b) => a.n - b.n);
@@ -310,9 +316,20 @@ async function enrichWithRanges(db, products) {
     rangesByProduct.get(r.product_id)[r.attr_key].add(r.attr_value);
   }
 
+  // Varyantı olmayan ürünlerde elle girilen kesit (product_specs.KABLO_KESITI) karta yansısın
+  const missing = productIds.filter((id) => !rangesByProduct.get(id)?.KABLO_KESITI.size);
+  const manualKesit = new Map();
+  if (missing.length) {
+    const { results: manual } = await db
+      .prepare(`SELECT product_id, value_tr FROM product_specs WHERE attr_key = 'KABLO_KESITI' AND product_id IN (${missing.map(() => '?').join(',')})`)
+      .bind(...missing)
+      .all();
+    for (const m of manual) if (m.value_tr) manualKesit.set(m.product_id, m.value_tr.replace(/\s*mm.*$/i, ''));
+  }
+
   return products.map((p) => {
     const r = rangesByProduct.get(p.id);
-    return { ...p, kesitRange: formatRange(r?.KABLO_KESITI, true), civataRange: formatRange(r?.CIVATA, false) };
+    return { ...p, kesitRange: formatRange(r?.KABLO_KESITI, true) ?? manualKesit.get(p.id) ?? null, civataRange: formatRange(r?.CIVATA, false) };
   });
 }
 
