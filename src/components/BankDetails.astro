@@ -1,0 +1,106 @@
+---
+// Banka bilgileri sayfası (TR: /banka-bilgilerimiz, EN: /en/bank-details) — kaynak: SUPERPRESS - TRY.pdf
+interface Props {
+  lang: 'tr' | 'en';
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+
+const company = 'Superpress Elektrik Malzemesi San. ve Tic. Ltd. Şti.';
+const taxOffice = 'Şişli';
+const taxNo = '7840740744';
+
+const banks = [
+  {
+    name: en ? 'Türkiye Vakıflar Bankası (VakıfBank)' : 'Türkiye Vakıflar Bankası',
+    subeKodu: '613',
+    sube: 'DES SANAYİ SİTESİ',
+    hesapNo: '00158007323040718',
+    iban: 'TR23 0001 5001 5800 7323 0407 18',
+  },
+  {
+    name: 'Enpara Bank',
+    subeKodu: '03663',
+    sube: 'ENPARA',
+    hesapNo: '205162674',
+    iban: 'TR76 0015 7000 0000 0205 1626 74',
+  },
+];
+
+const t = en
+  ? { home: 'Home', title: 'Bank Details', currency: 'Turkish Lira (TRY) accounts', taxOffice: 'Tax Office', taxNo: 'Tax No', branchCode: 'Branch Code', branch: 'Branch', accountNo: 'Account No', copy: 'Copy', copied: 'Copied ✓' }
+  : { home: 'Ana Sayfa', title: 'Banka Bilgilerimiz', currency: 'Türk Lirası (TRY) hesapları', taxOffice: 'Vergi Dairesi', taxNo: 'Vergi No', branchCode: 'Şube Kodu', branch: 'Şube', accountNo: 'Hesap No', copy: 'Kopyala', copied: 'Kopyalandı ✓' };
+const homeHref = en ? '/en' : '/';
+---
+<div class="desktop-only">
+  <div class="bc"><div class="bc-in"><a href={homeHref}>{t.home}</a><span>›</span><span class="cur">{t.title}</span></div></div>
+</div>
+<div class="mobile-only">
+  <div class="m-bc"><a href={homeHref}>{t.home}</a><span>›</span><span style="color:var(--g800)">{t.title}</span></div>
+</div>
+
+<div class="sec"><div class="sec-in" style="max-width:860px">
+  <h1 style="font-family:var(--cond);text-transform:uppercase;font-size:28px;color:var(--navy);margin-bottom:6px">{t.title}</h1>
+  <div class="bank-company">{company}</div>
+  <div class="bank-meta">{t.taxOffice}: {taxOffice} · {t.taxNo}: {taxNo} · {t.currency}</div>
+
+  <div class="bank-grid">
+    {banks.map((b) => (
+      <div class="bank-card">
+        <div class="bank-name">{b.name}</div>
+        <div class="bank-row"><span>{t.branchCode}</span><strong>{b.subeKodu}</strong></div>
+        <div class="bank-row"><span>{t.branch}</span><strong>{b.sube}</strong></div>
+        <div class="bank-row"><span>{t.accountNo}</span><strong>{b.hesapNo}</strong></div>
+        <div class="bank-iban">
+          <span>IBAN</span>
+          <div class="bank-iban-val">
+            <code>{b.iban}</code>
+            <button type="button" class="bank-copy" data-iban={b.iban.replace(/\s/g, '')} data-copied={t.copied}>{t.copy}</button>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div></div>
+
+<style>
+  .bank-company { font-size: 14px; color: var(--g800); font-weight: 600; margin-bottom: 4px; }
+  .bank-meta { font-size: 13px; color: var(--g600); margin-bottom: 24px; }
+  .bank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+  .bank-card { border: 1px solid var(--g200); border-radius: 10px; padding: 20px; background: #fff; }
+  .bank-name { font-family: var(--cond); font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--g100); }
+  .bank-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13.5px; margin-bottom: 8px; }
+  .bank-row span { color: var(--g600); }
+  .bank-row strong { color: var(--g800); font-weight: 600; text-align: right; }
+  .bank-iban { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--g100); }
+  .bank-iban > span { display: block; font-size: 12px; color: var(--g600); margin-bottom: 6px; }
+  .bank-iban-val { display: flex; align-items: center; gap: 8px; }
+  .bank-iban-val code { flex: 1; font-family: monospace; font-size: 12.5px; color: var(--navy); background: var(--g50); padding: 8px 10px; border-radius: 5px; letter-spacing: .3px; word-break: break-all; }
+  .bank-copy { flex-shrink: 0; background: var(--blue); color: #fff; border: none; border-radius: 5px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font); transition: .2s; }
+  .bank-copy:hover { background: var(--blue-l); }
+  .bank-copy.copied { background: var(--green); }
+  @media (max-width: 860px) {
+    .bank-grid { grid-template-columns: 1fr; }
+    .bank-iban-val { flex-direction: column; align-items: stretch; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.bank-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const iban = btn.getAttribute('data-iban') || '';
+      try {
+        await navigator.clipboard.writeText(iban);
+        const original = btn.textContent;
+        btn.textContent = btn.getAttribute('data-copied');
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      } catch (err) {
+        console.error('Kopyalama başarısız:', err);
+      }
+    });
+  });
+</script>
