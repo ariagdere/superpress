@@ -12,6 +12,7 @@ const STATIC_PAGES = [
   { tr: '/hakkimizda', en: '/en/about', priority: '0.7' },
   { tr: '/iletisim', en: '/en/contact', priority: '0.6' },
   { tr: '/gizlilik-ve-guvenlik', en: '/en/privacy-security', priority: '0.3' },
+  { tr: '/banka-bilgilerimiz', en: '/en/bank-details', priority: '0.3' },
 ];
 
 function urlEntry(trPath, enPath, priority) {

@@ -21,6 +21,7 @@ const SEGMENT_MAP = {
   kategori: 'category',
   urunler: 'products',
   'kalite-politikasi': 'quality-policy',
+  'banka-bilgilerimiz': 'bank-details',
 };
 const SEGMENT_MAP_REVERSE = Object.fromEntries(Object.entries(SEGMENT_MAP).map(([tr, en]) => [en, tr]));
 
@@ -181,7 +182,7 @@ const ADDRESS = company.adres || 'Bozkurt Mahallesi Dolapdere Caddesi No: 207 İ
     </div>
     <div class="ftr-col">
       <h4>{lang === 'en' ? 'Company' : 'Kurumsal'}</h4>
-      <a href={lp('/hakkimizda')}>{lang === 'en' ? 'About' : 'Hakkımızda'}</a><a href={lp('/kalite-politikasi')}>{lang === 'en' ? 'Quality Policy' : 'Kalite Politikamız'}</a><a href={lp('/gizlilik-ve-guvenlik')}>{lang === 'en' ? 'Privacy & Security' : 'Gizlilik ve Güvenlik'}</a><a href={lp('/iletisim')}>{lang === 'en' ? 'Contact' : 'İletişim'}</a>
+      <a href={lp('/hakkimizda')}>{lang === 'en' ? 'About' : 'Hakkımızda'}</a><a href={lp('/kalite-politikasi')}>{lang === 'en' ? 'Quality Policy' : 'Kalite Politikamız'}</a><a href={lp('/gizlilik-ve-guvenlik')}>{lang === 'en' ? 'Privacy & Security' : 'Gizlilik ve Güvenlik'}</a><a href={lp('/banka-bilgilerimiz')}>{lang === 'en' ? 'Bank Details' : 'Banka Bilgilerimiz'}</a><a href={lp('/iletisim')}>{lang === 'en' ? 'Contact' : 'İletişim'}</a>
     </div>
     <div class="ftr-col"><h4>{lang === 'en' ? 'Documents' : 'Belgeler'}</h4><a href={keyDocs.catalogUrl || '#'} target="_blank" rel="noopener">{lang === 'en' ? 'Catalog' : 'Katalog'}</a></div>
   </div><div class="ftr-bot">
@@ -217,6 +218,7 @@ const ADDRESS = company.adres || 'Bozkurt Mahallesi Dolapdere Caddesi No: 207 İ
             <a href={lp('/hakkimizda')}>{lang === 'en' ? 'About' : 'Hakkımızda'}</a>
             <a href={lp('/kalite-politikasi')}>{lang === 'en' ? 'Quality Policy' : 'Kalite Politikamız'}</a>
             <a href={lp('/gizlilik-ve-guvenlik')}>{lang === 'en' ? 'Privacy & Security' : 'Gizlilik ve Güvenlik'}</a>
+            <a href={lp('/banka-bilgilerimiz')}>{lang === 'en' ? 'Bank Details' : 'Banka Bilgilerimiz'}</a>
             <a href={lp('/iletisim')}>{lang === 'en' ? 'Contact' : 'İletişim'}</a>
           </div>
         </div>
