@@ -749,7 +749,7 @@ nav{display:flex;gap:4px;margin-left:auto}
 /* ═══════════════════════════
    COMBINED — cat-card style selector
 ═══════════════════════════ */
-.cb-cat-grid{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cb-cat-grid{max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 
 /* Anasayfa "Ürün Grupları" — kare vitrin kartları */
 .groups-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -768,15 +768,15 @@ nav{display:flex;gap:4px;margin-left:auto}
 .m-group-card-name{font-family:var(--cond);text-transform:uppercase;font-size:13.5px;color:var(--navy);font-weight:600}
 .m-group-card-sub{font-size:11px;color:var(--g600)}
 @media (max-width:860px){.groups-grid{grid-template-columns:repeat(2,1fr)}}
-.cb-cat-card{width:calc((100% - 20px) / 3);flex-shrink:0;background:#fff;border:1.5px solid var(--g200);border-radius:8px;padding:11px 14px;text-decoration:none;transition:.18s;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:var(--font);text-align:left;position:relative}
+.cb-cat-card{width:calc((100% - 28px) / 3);flex-shrink:0;background:#fff;border:1.5px solid var(--g200);border-radius:10px;padding:14px 18px;min-height:96px;text-decoration:none;transition:.18s;display:flex;align-items:center;gap:16px;cursor:pointer;font-family:var(--font);text-align:left;position:relative}
 .cb-cat-card:hover{border-color:var(--blue-l);box-shadow:var(--sh)}
 .cb-cat-card.on{border-color:var(--blue);background:#f0f6ff;box-shadow:0 0 0 1px var(--blue)}
-.cb-cat-thumb{width:36px;height:36px;border-radius:6px;overflow:hidden;background:var(--g100);flex-shrink:0}
-.cb-cat-thumb img{width:100%;height:100%;object-fit:contain;padding:3px}
+.cb-cat-thumb{width:68px;height:68px;border-radius:8px;overflow:hidden;background:var(--g100);flex-shrink:0}
+.cb-cat-thumb img{width:100%;height:100%;object-fit:contain;padding:5px}
 .cb-cat-info{flex:1;min-width:0}
-.cb-cat-name{font-family:var(--cond);text-transform:uppercase;font-size:13px;font-weight:700;color:var(--navy);line-height:1.25}
-.cb-cat-sub{font-size:10.5px;color:var(--g400);margin-top:1px}
-.cb-cat-card.on::after{content:'✓';position:absolute;top:8px;right:10px;width:16px;height:16px;background:var(--blue);color:#fff;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.cb-cat-name{font-family:var(--cond);text-transform:uppercase;font-size:16px;font-weight:700;color:var(--navy);line-height:1.2}
+.cb-cat-sub{font-size:13px;color:var(--g400);margin-top:4px}
+.cb-cat-card.on::after{content:'✓';position:absolute;top:10px;right:12px;width:20px;height:20px;background:var(--blue);color:#fff;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
 
 .m-cb-cat-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:16px;-webkit-overflow-scrolling:touch}
 .m-cb-cat-card{flex-shrink:0;width:96px;background:#fff;border:1.5px solid var(--g200);border-radius:8px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-family:var(--font);text-align:center}
