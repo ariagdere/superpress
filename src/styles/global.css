@@ -693,6 +693,10 @@ nav{display:flex;gap:4px;margin-left:auto}
 .cb-header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:8px}
 .cb-header-in h1{font-family:var(--cond);text-transform:uppercase;font-size:30px;font-weight:700;color:#fff;margin-bottom:0}
 .cb-header-in p{font-size:14px;color:rgba(255,255,255,.65);max-width:600px;line-height:1.6;margin-bottom:24px}
+/* Ürünlerimiz: açıklama başlığın yanında (diğer sayfaların başlıkları etkilenmez) */
+.cb-head-row{margin-bottom:22px}
+.cb-header-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;min-width:0}
+.cb-header-in .cb-header-title p{margin-bottom:0}
 .cb-tab{text-decoration:none;display:inline-block}
 .cb-tabs{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap;padding-bottom:24px}
 .cb-tab{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);padding:9px 18px;border-radius:22px;font-size:13px;font-weight:600;cursor:pointer;transition:.18s;white-space:nowrap;font-family:var(--font)}
@@ -749,7 +753,7 @@ nav{display:flex;gap:4px;margin-left:auto}
 /* ═══════════════════════════
    COMBINED — cat-card style selector
 ═══════════════════════════ */
-.cb-cat-grid{max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.cb-cat-grid{--k:1;max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:max(8px, calc(14px * var(--k))) 14px}
 
 /* Anasayfa "Ürün Grupları" — kare vitrin kartları */
 .groups-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -768,14 +772,15 @@ nav{display:flex;gap:4px;margin-left:auto}
 .m-group-card-name{font-family:var(--cond);text-transform:uppercase;font-size:13.5px;color:var(--navy);font-weight:600}
 .m-group-card-sub{font-size:11px;color:var(--g600)}
 @media (max-width:860px){.groups-grid{grid-template-columns:repeat(2,1fr)}}
-.cb-cat-card{width:calc((100% - 28px) / 3);flex-shrink:0;background:#fff;border:1.5px solid var(--g200);border-radius:10px;padding:5px 8px;min-height:96px;text-decoration:none;transition:.18s;display:flex;align-items:center;gap:16px;cursor:pointer;font-family:var(--font);text-align:left;position:relative}
+.cb-cat-card{width:calc((100% - 28px) / 3);flex-shrink:0;background:#fff;border:1.5px solid var(--g200);border-radius:10px;padding:5px 8px;text-decoration:none;transition:border-color .18s,box-shadow .18s,background-color .18s;display:flex;align-items:center;gap:16px;cursor:pointer;font-family:var(--font);text-align:left;position:relative}
+.cb-cat-grid--4 .cb-cat-card{width:calc((100% - 42px) / 4)}
 .cb-cat-card:hover{border-color:var(--blue-l);box-shadow:var(--sh)}
 .cb-cat-card.on{border-color:var(--blue);background:#f0f6ff;box-shadow:0 0 0 1px var(--blue)}
-.cb-cat-thumb{width:90px;height:90px;border-radius:8px;overflow:hidden;background:var(--g100);flex-shrink:0}
+.cb-cat-thumb{width:calc(90px * var(--k));height:calc(90px * var(--k));border-radius:8px;overflow:hidden;background:var(--g100);flex-shrink:0}
 .cb-cat-thumb img{width:100%;height:100%;object-fit:contain;padding:5px}
 .cb-cat-info{flex:1;min-width:0}
-.cb-cat-name{font-family:var(--cond);text-transform:uppercase;font-size:16px;font-weight:700;color:var(--navy);line-height:1.2}
-.cb-cat-sub{font-size:13px;color:var(--g400);margin-top:4px}
+.cb-cat-name{font-family:var(--cond);text-transform:uppercase;font-size:max(12px, calc(16px * var(--k)));font-weight:700;color:var(--navy);line-height:1.2}
+.cb-cat-sub{font-size:max(11px, calc(13px * var(--k)));color:var(--g400);margin-top:calc(4px * var(--k))}
 .cb-cat-card.on::after{content:'✓';position:absolute;top:10px;right:12px;width:20px;height:20px;background:var(--blue);color:#fff;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
 
 .m-cb-cat-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:16px;-webkit-overflow-scrolling:touch}

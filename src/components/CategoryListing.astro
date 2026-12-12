@@ -31,11 +31,13 @@ import ScrollToTopButton from './ScrollToTopButton.astro';
   </div></div>
 
   <div class="cb-header"><div class="cb-header-in">
-    <div class="cb-header-top">
-      <h1>{lang === 'en' ? 'Our Products' : 'Ürünlerimiz'}</h1>
+    <div class="cb-header-top cb-head-row">
+      <div class="cb-header-title">
+        <h1>{lang === 'en' ? 'Our Products' : 'Ürünlerimiz'}</h1>
+        <p>{lang === 'en' ? 'Select a product group below to view all series in that group right underneath.' : 'Aşağıdan bir ürün grubu seçin, o gruba ait tüm ürün serilerini hemen altta görüntüleyin.'}</p>
+      </div>
       <a href={lp('/kategori/')} class={`cb-tab${activeSlug === null ? ' on' : ''}`}>{allProductsLabel}</a>
     </div>
-    <p>{lang === 'en' ? 'Select a product group below to view all series in that group right underneath.' : 'Aşağıdan bir ürün grubu seçin, o gruba ait tüm ürün serilerini hemen altta görüntüleyin.'}</p>
     <div class="cb-cat-grid">
       {categories.map((c) => (
         <a href={lp(`/kategori/${c.slug}`)} class={`cb-cat-card${c.slug === activeSlug ? ' on' : ''}`}>
@@ -51,6 +53,46 @@ import ScrollToTopButton from './ScrollToTopButton.astro';
       <div class="cb-grid-title">{title}</div>
       <div class="cb-grid-count"><strong>{products.length}</strong> {seriesWord}</div>
     </div>
+    <script is:inline>
+      // Kısa ekranlarda (ör. 1366x768 dizüstü) ürün grubu kutularını orantılı küçültür: lacivert alanın
+      // tamamı, altındaki liste başlığı ve ürün kartlarının üst kısmı ilk ekranda görünsün. Büyük ekranda boyut değişmez.
+      (function () {
+        var hdr = document.currentScript.previousElementSibling; // liste başlığı: "<grup adı> · N ürün serisi"
+        var grid = document.querySelector('.cb-cat-grid'); // ürün grubu kutuları
+        if (!grid) return;
+        var PEEK = 40; // ürün kartlarından görünecek kısım (px)
+        var MIN = 0.4; // en fazla eski boyuta (36px görsel) kadar küçült
+        function over() {
+          var gap = parseFloat(getComputedStyle(hdr).marginBottom) || 0;
+          return hdr.getBoundingClientRect().bottom + gap + PEEK - window.innerHeight + window.scrollY;
+        }
+        function solve() { // bu sütun düzeninde sığdıran ölçeği bulur
+          grid.style.setProperty('--k', '1');
+          var k = 1, o = over();
+          for (var i = 0; i < 6 && o > 1 && k > MIN; i++) {
+            var h = grid.offsetHeight;
+            k = Math.max(MIN, k * (h - o) / h);
+            grid.style.setProperty('--k', k.toFixed(3));
+            o = over();
+          }
+          return k;
+        }
+        function fit() {
+          grid.classList.remove('cb-cat-grid--4');
+          grid.style.setProperty('--k', '1');
+          if (!grid.offsetHeight) return; // mobilde kutular gizli
+          var k3 = solve();
+          if (k3 < 0.75) { // çok küçülecekse 4 sütunu dene (bir satır azalır), hangisi büyük kalıyorsa o
+            grid.classList.add('cb-cat-grid--4');
+            if (solve() <= k3) { grid.classList.remove('cb-cat-grid--4'); solve(); }
+          }
+        }
+        fit();
+        var t;
+        window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
+        if (document.fonts) document.fonts.ready.then(fit);
+      })();
+    </script>
     <div class="cb-grid">
       {products.length === 0 && (
         <p class="cb-empty">{lang === 'en' ? 'New products will be added soon.' : 'Çok yakında yeni ürünler eklenecektir.'}</p>
