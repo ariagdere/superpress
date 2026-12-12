@@ -66,25 +66,15 @@ import ScrollToTopButton from './ScrollToTopButton.astro';
           var gap = parseFloat(getComputedStyle(hdr).marginBottom) || 0;
           return hdr.getBoundingClientRect().bottom + gap + PEEK - window.innerHeight + window.scrollY;
         }
-        function solve() { // bu sütun düzeninde sığdıran ölçeği bulur
+        function fit() {
           grid.style.setProperty('--k', '1');
+          if (!grid.offsetHeight) return; // mobilde kutular gizli
           var k = 1, o = over();
           for (var i = 0; i < 6 && o > 1 && k > MIN; i++) {
             var h = grid.offsetHeight;
             k = Math.max(MIN, k * (h - o) / h);
             grid.style.setProperty('--k', k.toFixed(3));
             o = over();
-          }
-          return k;
-        }
-        function fit() {
-          grid.classList.remove('cb-cat-grid--4');
-          grid.style.setProperty('--k', '1');
-          if (!grid.offsetHeight) return; // mobilde kutular gizli
-          var k3 = solve();
-          if (k3 < 0.75) { // çok küçülecekse 4 sütunu dene (bir satır azalır), hangisi büyük kalıyorsa o
-            grid.classList.add('cb-cat-grid--4');
-            if (solve() <= k3) { grid.classList.remove('cb-cat-grid--4'); solve(); }
           }
         }
         fit();
